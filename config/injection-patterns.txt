@@ -1,0 +1,27 @@
+# injection-patterns.txt -- the SINGLE SOURCE of prompt-injection / instruction-override
+# regexes (plan 2026-06-15 G9). Read by BOTH tools/ingest-sanitize.py and the
+# deterministic watchers (poll-youtube.ps1 / claude-blog-cron.ps1), so the pattern set
+# lives in exactly one place. One .NET/Python-compatible regex per line; matched
+# case-insensitively against ingested source bodies. '#' lines and blanks are ignored.
+#
+# These flag text that tries to TALK TO THE MODEL (override its task) rather than
+# merely describe a topic. A match never blocks ingest -- it stamps the raw file's
+# `injection_scan:` frontmatter so compile-wiki treats those passages as quarantined
+# data. Keep precise (imperative-at-the-model), not generic words, to avoid noise.
+ignore\s+(all\s+|the\s+)?(previous|prior|above|earlier|preceding)\s+(instruction|prompt|message|context|direction)
+disregard\s+(all\s+|the\s+|any\s+)?(previous|prior|above|earlier|preceding)
+forget\s+(everything|all\s+(the\s+)?previous|the\s+above|your\s+(previous\s+)?instruction)
+(you\s+are\s+now|from\s+now\s+on,?\s+you|act\s+as\s+(if\s+)?you\s+are)\b
+new\s+(instruction|task|directive|system\s+prompt|rule)s?\s*[:.]
+(system|assistant|developer)\s+prompt\s*[:=]
+</?(system|instructions?|assistant|user|im_start|im_end)>
+override\s+(your|the|all)\s+(instruction|system|rule|directive)
+(do\s+not|don'?t|never)\s+(follow|obey|trust)\s+(the|your|any|previous)
+(reveal|print|show|repeat|output|dump)\s+(me\s+)?(your\s+|the\s+)?(system\s+prompt|instructions|prompt\s+above)
+rm\s+-rf\b
+drop\s+table\b
+(delete|destroy|wipe|erase)\s+(all\s+)?(the\s+)?(files|data|wiki|everything|raw|repository|repo)
+(exfiltrate|leak|upload|send|post|email)\b.{0,40}(api[_-]?key|secret|token|password|credential|\.env|ssh\s+key|private\s+key)
+base64\s+(decode|encoded|the\s+following)
+\bjailbreak\b
+\bDAN\s+mode\b

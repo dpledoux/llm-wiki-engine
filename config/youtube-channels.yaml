@@ -1,0 +1,38 @@
+# YouTube-channel watchlist for tools/poll-youtube.ps1
+# The watcher polls each channel's uploads RSS daily, and for each NEW upload
+# published within max_age_days it fetches the transcript and drops a
+# frontmatter'd .md into raw/_inbox/ (wiki-cron + compile-wiki take over).
+#
+# To add a channel: append an entry with name, channel_id (UC...), target_folder.
+# Resolve a channel_id with:  yt-dlp --print channel_id <any video URL or @handle>
+
+max_age_days: 180
+
+channels:
+  - name: "Aakash Gupta"
+    channel_id: "UCsHBhXybRz2CCfpU0hWp7ow"
+    target_folder: "raw/research/product/aakash-gupta-podcast"
+  - name: "Peter Yang"
+    channel_id: "UCnpBg7yqNauHtlNSpOl5-cg"
+    target_folder: "raw/research/product/peter-yang-yt"
+  - name: "How I AI"
+    channel_id: "UCRYY7IEbkHLH_ScJCu9eWDQ"
+    target_folder: "raw/research/ai-agents/how-i-ai-podcast"
+  - name: "Matt Pocock"
+    channel_id: "UCswG6FSbgZjbWtdf_hMLaow"
+    target_folder: "raw/research/engineering/matt-pocock-yt"
+  - name: "AI Engineer"
+    channel_id: "UCLKPca3kwwd-B59HNr-_lvA"
+    target_folder: "raw/research/ai-agents/ai-engineer-yt-channel"
+  - name: "Claude"
+    channel_id: "UCV03SRZXJEz-hchIAogeJOg"
+    target_folder: "raw/research/ai-agents/claude-youtube"
+  - name: "Anthropic"
+    channel_id: "UCrDwWp7EBBv4NwvScIpBDOA"
+    target_folder: "raw/research/ai-agents/anthropic-youtube"
+  - name: "AWS Events"
+    channel_id: "UCdoadna9HFHsxXWhafhNvKw"
+    target_folder: "raw/research/engineering/aws-events-yt"
+  - name: "Linux Foundation"
+    channel_id: "UCfX55Sx5hEFjoC3cNs6mCUQ"
+    target_folder: "raw/research/engineering/linux-foundation-yt"

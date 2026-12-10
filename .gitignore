@@ -1,0 +1,15 @@
+# Obsidian internals — config/plugins/workspace, not knowledge
+.obsidian/
+Brain/.obsidian/
+**/.obsidian/
+
+# Obsidian workspace cache
+.obsidian/workspace.json
+.trash/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Compile log (regenerated)
+compiled/.compile-log.md

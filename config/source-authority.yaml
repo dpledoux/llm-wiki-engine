@@ -1,0 +1,89 @@
+# source-authority.yaml - the epistemics layer's authority model (compile-wiki reads this).
+#
+# WHAT THIS IS: a de-biased PRIOR on how much weight a claim's source carries. It is
+# deliberately NOT a popularity signal (views/clicks/citation-count are gamed - Goodhart).
+# Authority is PER-SPEAKER (entity), DOMAIN-SCOPED, and combines with
+# independence-weighted corroboration-in-corpus to set a claim's entrenchment:
+#
+#     entrenchment(claim) = f(authority(speaker, topic) x recency x independent_corroboration)
+#
+# The SPEAKER always overrides the channel. On a podcast/interview we judge the GUEST,
+# not the feed - a low-authority guest on a high-authority channel is judged as the guest,
+# and vice-versa. The channel prior is only a weak fallback when the speaker is unknown.
+#
+# Tiers (after Wikipedia WP:RS): high | medium | low | deprecated.
+# Unknown speakers start at default_tier and EARN their tier over time (the
+# superseded-beliefs audit trail is the track record; this file can later be
+# updated from it - the path to "learned reputation").
+
+default_tier: medium     # an unknown/unseen speaker starts here
+
+# Weak channel-level PRIOR (used ONLY when the speaker of a claim can't be identified).
+channel_priors:
+  "Anthropic": high
+  "Claude": high
+  "AI Engineer": medium
+  "How I AI": medium
+  "Aakash Gupta": medium
+  "Peter Yang": medium
+  "Matt Pocock": medium
+
+# Per-speaker entities (the real key). tier may be a single value (all topics) or a
+# per-topic map. Pillars we track: ai, product, design, engineering (+ safety, agents).
+# Seeded SMALL with known-good high-authority sources; grow this over time.
+entities:
+  - name: "Andrej Karpathy"
+    aliases: ["karpathy", "@karpathy"]
+    tier: high
+    note: "Foundational AI/agents/engineering practitioner. Known-good seed."
+
+  - name: "Jared Zoneraich"
+    aliases: ["jaredz", "@imjaredz", "I am Jared Z"]
+    tier: medium
+    topics:
+      agents: medium
+      engineering: medium
+    note: "Founder of PromptLayer (LLM observability/evals); now 'building in residence' at Cognition (Devin). First-party and authoritative on WHAT Devin does; SELF-INTERESTED on whether Devin is best — discount competitive/market claims, credit direct product observation. Not promoted to high: he is a practitioner-evangelist, not a research lead."
+
+  - name: "Erik Meijer"
+    aliases: ["erik meijer", "@headinthebox", "Leibniz Labs"]
+    tier: high
+    topics:
+      engineering: high
+      ai: medium
+      safety: medium
+    note: "Created LINQ and Rx; Haskell/PL lineage; ex-Microsoft/Meta, now Leibniz Labs. HIGH on type systems / PL / compilers — his proof-carrying-code-for-agents argument rests on machinery he is a primary authority on. Only MEDIUM on agent-safety-in-practice: the 2026 talk is an explicitly research-grade tutorial, not a deployed system (see [[provably-safe-agents]] — the dynamic-plan case is unaddressed). Judge the type theory as high; judge 'this is how you should build agents today' as a bet."
+
+  - name: "Abhishek Bhardwaj"
+    aliases: ["abhishek bhardwaj"]
+    tier: medium
+    topics:
+      engineering: high
+      agents: high
+    note: "OpenAI RL & agent-infrastructure team (runs untrusted code for ChatGPT/Codex at scale); previously Google, where his team wrote crosvm — the Rust VMM that Firecracker forked. FIRST-PARTY and authoritative on sandbox/microVM/persistence infra (→ [[agent-sandbox-cloud]]). Discount his 'agents belong in the cloud, not your laptop' position as SELF-INTERESTED (he builds the cloud); credit the mechanism claims, which are checkable and standard."
+
+  - name: "Anthropic"
+    aliases: ["anthropic-official", "Claude (official)", "@anthropic-ai", "@claude"]
+    tier: high
+    topics:
+      ai: high
+      agents: high
+      safety: high
+    note: "First-party authority for Claude/Anthropic/safety claims. Known-good seed."
+
+  - name: "Rajat Shah"
+    aliases: ["rajat shah", "shaharrajat"]
+    tier: medium
+    topics:
+      engineering: high
+      agents: medium
+    note: "Staff SWE, Netflix AI platform (large-scale ML model hosting / distributed systems). FIRST-PARTY and authoritative on production performance-engineering infra and the profiler→canary agent loop (→ [[agentic-performance-engineering]]); credit the mechanism/observability claims (checkable, standard). Not high on agents-in-general: the talk is an explicit L2-orchestration playbook, not a broad-autonomy claim (he keeps human approval on the code review by intent)."
+
+# How compile-wiki should USE this (the de-biasing rules):
+#  1. Resolve the claim's SPEAKER (named guest > host > channel prior > default_tier).
+#  2. Scope to the TOPIC (a source can be high on one pillar, medium on another).
+#  3. Multiply by INDEPENDENCE-WEIGHTED corroboration: N echoes of one origin count as
+#     ~1; value diverse, independent confirmations. NEVER weight by popularity.
+#  4. A claim that CONTRADICTS an entrenched belief needs MORE (higher authority x more
+#     independent corroboration x, for high-stakes, surviving falsification) than one
+#     that merely extends the corpus (extraordinary claims need extraordinary evidence).

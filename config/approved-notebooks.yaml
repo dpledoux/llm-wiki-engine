@@ -1,0 +1,49 @@
+# approved-notebooks.yaml
+# Registry of NotebookLM notebooks that auto-feed the wiki.
+# poll-notebooklm checks these every 30 min for new sources.
+# Add a notebook here ONCE; from then on any source you add to it
+# (via Chrome extension, manual upload, etc.) automatically flows to the wiki.
+#
+# Find a notebook ID via: notebooklm list --json
+
+notebooks:
+  - id: "YOUR-NOTEBOOK-ID-2"
+    name: "Aakash Gupta Podcast"
+    target_folder: "raw/research/product"
+    analysis_types: [summary, key_insights]
+    auto_poll: true
+    last_seen_sources: 50   # all 50 captured
+
+  - id: "YOUR-NOTEBOOK-ID-1"
+    name: "How I AI Podcast"
+    target_folder: "raw/research/ai-agents"
+    analysis_types: [summary, key_insights]
+    auto_poll: true
+    last_seen_sources: 50   # full — notebook capped at NotebookLM's 50-source limit; all 50 captured
+
+  - id: "YOUR-NOTEBOOK-ID-5"
+    name: "Anthropic Youtube"
+    target_folder: "raw/research/ai-agents"
+    analysis_types: [summary, key_insights]
+    auto_poll: true
+    last_seen_sources: 35   # all 35 captured
+
+  - id: "YOUR-NOTEBOOK-ID-4"
+    name: "Matt Pocock YT"
+    target_folder: "raw/research/engineering"
+    analysis_types: [summary, key_insights]
+    auto_poll: true
+    last_seen_sources: 50   # all 50 captured
+
+  - id: "YOUR-NOTEBOOK-ID-3"
+    name: "AI Engineer YT Channel"
+    target_folder: "raw/research/ai-agents"
+    analysis_types: [summary, key_insights]
+    auto_poll: true
+    last_seen_sources: 50   # full — notebook capped at NotebookLM's 50-source limit; all 50 captured
+
+# analysis_types options (what poll-notebooklm requests from NotebookLM):
+#   summary       -> structured summary of all sources
+#   key_insights  -> extracted key claims and insights
+#   infographic   -> visual summary (if NotebookLM supports export)
+#   study_guide   -> Q&A format for learning
